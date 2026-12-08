@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: ept-scolarite-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PWD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+
+  profiles:
+     active:
+       - ${SCOLARITE_RUN_ENV}
+       - ${SCOLARITE_DB_ENV}
+server:
+  port: 8090
+
+miliascolarite :
+  responsable :
+    nom : Diallo
+    prenom : Madame
+    email : diallo@ept.edu.sn
+
+
+  generation:
+    nombre-etudiants: ${NB_ETUDIANTS:100}
+    taux-homme: ${TAUX_HOMME:0.5}
+    taux-senegal: ${TAUX_SENEGALAIS:0.8}
+
+
+logging:
+  level:
+    root: warn
+    sn:
+      edu:
+        ept: trace
+

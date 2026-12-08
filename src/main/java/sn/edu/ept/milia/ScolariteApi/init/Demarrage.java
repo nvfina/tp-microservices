@@ -1,0 +1,16 @@
+package sn.edu.ept.milia.ScolariteApi.init;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
+import org.springframework.stereotype.Component;
+
+
+@Order(Integer.MIN_VALUE) //pour dire qui doit run en premier
+@Component
+public class Demarrage implements CommandLineRunner {
+
+    @Override
+    public void run(String... args) throws Exception {
+        System.out.println("Demarrage du serveur");
+    }
+}

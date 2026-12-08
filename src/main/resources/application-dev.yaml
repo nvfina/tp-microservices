@@ -1,0 +1,10 @@
+tests:
+  nbEtudiant: ${NB_ETUDIANTS:100}
+  tauxHomme: ${TAUX_HOMME:0.45}
+  tauxSn: ${TAUX_SENEGALAIS:0.97}
+
+miliascolarite :
+  responsable :
+    nom : Sy
+    prenom : Adama
+    email : sy@ept.edu.sn
