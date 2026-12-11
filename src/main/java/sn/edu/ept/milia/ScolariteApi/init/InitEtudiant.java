@@ -8,8 +8,10 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
+import sn.edu.ept.milia.ScolariteApi.entities.Carte;
 import sn.edu.ept.milia.ScolariteApi.entities.Etudiant;
 import sn.edu.ept.milia.ScolariteApi.entities.Genre;
+import sn.edu.ept.milia.ScolariteApi.repositories.CarteRepository;
 import sn.edu.ept.milia.ScolariteApi.repositories.EtudiantRepository;
 
 import java.security.SecureRandom;
@@ -41,6 +43,8 @@ public class InitEtudiant implements CommandLineRunner {
 
     private static final SecureRandom RANDOM = new SecureRandom();
 
+    private final CarteRepository carteRepository;
+
     @Override
     public void run(String... args) throws Exception {
 
@@ -58,7 +62,7 @@ public class InitEtudiant implements CommandLineRunner {
 
             for (int i = 0; i < nbEtudiantToCreate; i++) {
 
-                Etudiant e = generateEtudiant();
+                Etudiant e = generateEtudiant(nbEtudiantToCreate + 1);
 
                 // Generation de la date de naissance
                 e.setDateNaissance(genererDateNaissance());
@@ -81,9 +85,23 @@ public class InitEtudiant implements CommandLineRunner {
         } else {
             log.warn("Il existe deja des etudiants en base, pas d'initialisation");
         }
+
+        Etudiant eAvecCarte=generateEtudiant(nbEtudiantToCreate+1);
+        LocalDate  debut = LocalDate.now();
+        LocalDate fin = LocalDate.of(2027, 11,12);
+        Carte carte = Carte.builder()
+                .numero("322312")
+                .dateEmission(debut)
+                .dateExpiration(fin)
+                .etudiant(eAvecCarte)
+                .build();
+
+        etudiantRepository.save(eAvecCarte);
+        carteRepository.save(carte);
+
     }
 
-    private Etudiant generateEtudiant() {
+    private Etudiant generateEtudiant(Integer num) {
 
         log.debug("Creation aleatoire d'un etudiant");
 

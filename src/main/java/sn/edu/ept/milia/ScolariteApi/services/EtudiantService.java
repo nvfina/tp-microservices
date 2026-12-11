@@ -15,6 +15,7 @@ public class EtudiantService {
     private final EtudiantRepository etudiantRepository;
 
     public List<Etudiant> getAllEtudiants(){
+
         return etudiantRepository.findAll();
     }
 
@@ -48,6 +49,14 @@ public class EtudiantService {
         Etudiant modif=etudiantRepository.save(etudiantNew);
         return  modif;
 
+    }
+
+    public List<Etudiant> search(String txt){
+        if (txt == null || txt.isBlank()){
+            return getAllEtudiants();
+        }
+
+        return etudiantRepository.search(txt);
     }
 
 

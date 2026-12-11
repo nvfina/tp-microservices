@@ -7,15 +7,21 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.Period;
 
 @Getter
 @Setter
 @Entity
+
+//@Table(name = "APPRENANT")
 public class Etudiant {
     @Schema(description = "identifiant de l'etudiant", example = "5" )
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
+    @OneToOne(mappedBy = "etudiant")
+    private Carte carte;
 
     private String nom;
 
@@ -24,6 +30,8 @@ public class Etudiant {
     @Schema(
             description = "numero de telephone ou d'un parent",
             example = "+221 XX XXX XX XX" )
+
+    @Column(unique = true)
     private String telephone;
 
     private String adresse;
@@ -35,6 +43,8 @@ public class Etudiant {
 
     private LocalDateTime dateModification;
 
+    private LocalDateTime dateCreation;
+
     private boolean isSenegalais;
 
     @Column(unique = true)
@@ -42,9 +52,31 @@ public class Etudiant {
 
     private String motDePasse;
 
+    @Transient //la colonne ne sear pas cree dans la BD
+    private Integer age;
+
     @Override
     public String toString() {
         return "id="+id+" prenom:"+prenom+" senegalais="+isSenegalais+" genre="+genre;
+    }
+
+    @PrePersist //avant d'inserrer dans la BD
+    public void onCreate(){
+        dateCreation=LocalDateTime.now();
+        dateModification=dateCreation;
+
+    }
+
+    @PreUpdate
+    public void onUpdate(){
+        dateModification = LocalDateTime.now();
+    }
+
+    @PostLoad
+    public void calculAge(){
+        if (dateNaissance != null){
+            age = Period.between(dateNaissance, LocalDate.now()).getYears();
+        }
     }
 
 }

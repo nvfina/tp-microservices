@@ -1,5 +1,6 @@
 package sn.edu.ept.milia.ScolariteApi.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.http.HttpStatus;
@@ -20,9 +21,11 @@ public class EtudiantContoller {
 
     private final EtudiantService etudiantService;
 
+    @Operation(summary = "Listes des etudiant",
+    description = "Retoune la liste de tous les etudiants de l'ecole")
     @GetMapping
-    public List<Etudiant> getAll(){
-        return etudiantService.getAllEtudiants();
+    public List<Etudiant> getAll(@RequestParam(required = false) String search){
+        return etudiantService.search(search);
     }
 
     @GetMapping("/{id}")
