@@ -87,6 +87,7 @@ public class InitEtudiant implements CommandLineRunner {
         }
 
         Etudiant eAvecCarte=generateEtudiant(nbEtudiantToCreate+1);
+        eAvecCarte.setMotDePasse(genererMotDePasse());
         LocalDate  debut = LocalDate.now();
         LocalDate fin = LocalDate.of(2027, 11,12);
         Carte carte = Carte.builder()

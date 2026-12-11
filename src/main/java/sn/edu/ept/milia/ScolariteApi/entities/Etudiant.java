@@ -1,5 +1,6 @@
 package sn.edu.ept.milia.ScolariteApi.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -20,7 +21,8 @@ public class Etudiant {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @OneToOne(mappedBy = "etudiant")
+    @JsonIgnore
+    @OneToOne(mappedBy = "etudiant", fetch = FetchType.EAGER)
     private Carte carte;
 
     private String nom;
@@ -50,7 +52,8 @@ public class Etudiant {
     @Column(unique = true)
     private String email;
 
-    private String motDePasse;
+    @Column(nullable = false)
+    private String motDePasse = "1234";
 
     @Transient //la colonne ne sear pas cree dans la BD
     private Integer age;

@@ -2,10 +2,12 @@ package sn.edu.ept.milia.ScolariteApi.services;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import sn.edu.ept.milia.ScolariteApi.dto.EtudiantSimple;
 import sn.edu.ept.milia.ScolariteApi.entities.Etudiant;
 import sn.edu.ept.milia.ScolariteApi.repositories.EtudiantRepository;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @RequiredArgsConstructor
@@ -32,6 +34,7 @@ public class EtudiantService {
         etudiant1.setDateModification(etudiant.getDateModification());
         etudiant1.setDateNaissance(etudiant.getDateNaissance());
         etudiant1.setGenre(etudiant.getGenre());
+        etudiant1.setMotDePasse(etudiant.getMotDePasse());
 
         etudiantRepository.save(etudiant);
     }
@@ -46,18 +49,33 @@ public class EtudiantService {
         etudiant.setDateNaissance(etudiantNew.getDateNaissance());
         etudiant.setGenre(etudiantNew.getGenre());
 
+
         Etudiant modif=etudiantRepository.save(etudiantNew);
         return  modif;
 
     }
 
-    public List<Etudiant> search(String txt){
-        if (txt == null || txt.isBlank()){
-            return getAllEtudiants();
+    public List<EtudiantSimple> search(String txt) {
+        List<Etudiant> etudiants;
+
+        if (txt == null || txt.isBlank()) {
+            etudiants = getAllEtudiants();
+        } else {
+            etudiants = etudiantRepository.search(txt);
         }
 
-        return etudiantRepository.search(txt);
-    }
+        List<EtudiantSimple> results = etudiants.stream()
+                .map(EtudiantSimple::from)
+                .toList();
+
+        return results;
+        }
+
+
+
+
 
 
 }
+
+

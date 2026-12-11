@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import sn.edu.ept.milia.ScolariteApi.dto.EtudiantSimple;
 import sn.edu.ept.milia.ScolariteApi.entities.Etudiant;
 import sn.edu.ept.milia.ScolariteApi.services.EtudiantService;
 
@@ -21,10 +22,11 @@ public class EtudiantContoller {
 
     private final EtudiantService etudiantService;
 
+
     @Operation(summary = "Listes des etudiant",
     description = "Retoune la liste de tous les etudiants de l'ecole")
     @GetMapping
-    public List<Etudiant> getAll(@RequestParam(required = false) String search){
+    public List<EtudiantSimple> getAll(@RequestParam(required = false) String search){
         return etudiantService.search(search);
     }
 
